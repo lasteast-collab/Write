@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import {
   ArrowLeft, Home, FilePlus2, FolderOpen, Save, Copy, FileDown, Printer, Info, Settings2, HelpCircle, X, Trash2, FileText, FileCode2,
-  FileType2, File as FileIcon, History, Keyboard, RotateCcw,
+  FileType2, File as FileIcon, History, Keyboard, RotateCcw, MonitorDown,
 } from 'lucide-react'
 import { useApp } from '../state/store'
 import { useT, LOCALES } from '../i18n'
@@ -14,6 +14,19 @@ import type { ExportKind } from '../actions'
 import { getEditor, stats } from '../editor/commands'
 import emblem from '../assets/emblem-256.png'
 import { inFrame } from '../io/download'
+
+export const DOWNLOAD_URL = 'https://lasteast-write.netlify.app/download/'
+const isDesktop = () => !!(window as any).lwDesktop
+
+export function DesktopLink() {
+  const t = useT()
+  if (isDesktop()) return null
+  return (
+    <a className="lw-desktop-link" href={DOWNLOAD_URL} target="_blank" rel="noopener noreferrer">
+      <MonitorDown size={16} /> {t('start.desktop')}
+    </a>
+  )
+}
 
 export function TemplateThumb({ tpl, onClick }: { tpl: Template; onClick: () => void }) {
   const t = useT()
@@ -161,6 +174,7 @@ export function Backstage() {
             <h3>{t('about.roadmap')}</h3>
             <p className="lw-muted">{t('about.roadmapList')}</p>
             <p className="lw-muted">{t('about.credits')}</p>
+            <DesktopLink />
           </div>
         )}
       </div>
@@ -216,6 +230,7 @@ export function StartScreen({ recovery, onRecover }: { recovery: any; onRecover:
         <img src={emblem} alt="" width={84} height={84} />
         <h1>{t('app.name')}</h1>
         <p>{t('app.tagline')}</p>
+        <DesktopLink />
         <div className="lw-start-langs">
           {(['en', 'he', 'ar'] as const).map((l) => <button type="button" key={l} className={app.lang === l ? 'on' : ''} onClick={() => app.set({ lang: l })}>{t('lang.' + l)}</button>)}
         </div>

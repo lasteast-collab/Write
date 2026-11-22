@@ -3,7 +3,7 @@ import { useEditor } from '@tiptap/react'
 import { DOMSerializer } from '@tiptap/pm/model'
 import { useApp } from './state/store'
 import { pageDims } from './state/types'
-import { GOOGLE_FONTS_URL, FONT_SIZES } from './state/fonts'
+import { GOOGLE_FONT_URLS, FONT_SIZES } from './state/fonts'
 import { buildExtensions } from './editor/extensions'
 import { paginationConfig } from './editor/pagination'
 import { setEditor, setLayout, applyFormat, scrollToHeading } from './editor/commands'
@@ -196,6 +196,16 @@ export default function App() {
     return () => { window.removeEventListener('keydown', down, true); window.removeEventListener('keyup', up, true) }
   }, [editor])
 
+  // Desktop app: files opened from the OS (double-click, "Open with", drag onto the dock icon).
+  useEffect(() => {
+    const d = (window as any).lwDesktop
+    if (!d?.onOpenFile) return
+    return d.onOpenFile(({ name, data }: { name: string; data: Uint8Array }) => {
+      useApp.getState().set({ screen: 'editor' })
+      openFile(new File([data as BlobPart], name))
+    })
+  }, [])
+
   // Re-fit zoom when the window resizes in a fit mode.
   useEffect(() => {
     const r = () => { const m = useApp.getState().zoomMode; if (m !== 'custom') fitZoom(m) }
@@ -221,7 +231,7 @@ export default function App() {
 
   return (
     <div className={`lw-app ${app.focusMode ? 'focus' : ''} ${app.view === 'read' ? 'reading' : ''} ${app.printing ? 'printing' : ''}`}>
-      <link rel="stylesheet" href={GOOGLE_FONTS_URL} />
+      {GOOGLE_FONT_URLS.map((u) => <link key={u} rel="stylesheet" href={u} />)}
       <style>{css}</style>
       {app.printing && <style>{`@page{size:${wmm}mm ${hmm}mm;margin:0}`}</style>}
       {editor && (

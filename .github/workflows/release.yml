@@ -1,0 +1,90 @@
+# Builds the Lasteast Write desktop apps on real Windows, macOS and Linux machines
+# and publishes them as a GitHub Release. The download page links to
+# https://github.com/lasteast-collab/Write/releases/latest/download/<file>
+#
+# To release: bump "version" in package.json, then push a tag, e.g.
+#   git tag v1.0.0 && git push origin v1.0.0
+# or run this workflow by hand from the Actions tab ("Run workflow").
+name: Desktop release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Build (${{ matrix.name }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: Windows, os: windows-latest, flag: --win }
+          - { name: macOS, os: macos-latest, flag: --mac }
+          - { name: Linux, os: ubuntu-latest, flag: --linux }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Package desktop app
+        run: npx electron-builder ${{ matrix.flag }} --publish never
+        env:
+          # No paid code-signing certificates yet: Windows/macOS builds are unsigned
+          # (macOS is ad-hoc signed so it runs on Apple Silicon).
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: desktop-${{ matrix.name }}
+          path: |
+            release/Lasteast-Write-*.exe
+            release/Lasteast-Write-*.dmg
+            release/Lasteast-Write-*.AppImage
+            release/Lasteast-Write-*.deb
+          if-no-files-found: error
+
+  release:
+    name: Publish release
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: out
+          merge-multiple: true
+      - name: Work out the tag and write checksums
+        id: meta
+        run: |
+          if [[ "$GITHUB_REF" == refs/tags/* ]]; then TAG="${GITHUB_REF#refs/tags/}"; else TAG="v$(node -p "require('./package.json').version")"; fi
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          cd out && sha256sum Lasteast-Write-* > SHA256SUMS.txt && cat SHA256SUMS.txt
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.meta.outputs.tag }}
+          name: Lasteast Write ${{ steps.meta.outputs.tag }}
+          make_latest: 'true'
+          body: |
+            **Lasteast Write ${{ steps.meta.outputs.tag }}** — Write anything. Create everything.
+
+            Download page: https://lasteast-write.netlify.app/download/
+
+            | Platform | File |
+            |---|---|
+            | Windows 10/11 (64-bit) | `Lasteast-Write-Setup-x64.exe` |
+            | macOS, Apple Silicon (M1–M4) | `Lasteast-Write-mac-arm64.dmg` |
+            | macOS, Intel | `Lasteast-Write-mac-x64.dmg` |
+            | Linux (any distro) | `Lasteast-Write-linux-x64.AppImage` |
+            | Ubuntu / Debian | `Lasteast-Write-linux-x64.deb` |
+
+            The Windows and macOS apps are not yet signed with a paid certificate, so the first launch shows a security prompt. See the download page for the one-time steps.
+          files: |
+            out/Lasteast-Write-*
+            out/SHA256SUMS.txt

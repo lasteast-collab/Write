@@ -140,7 +140,9 @@ button { cursor: pointer; }
 [lang=he] .lw-mhead, [lang=ar] .lw-mhead { text-transform: none; letter-spacing: 0; }
 .lw-pop-note { padding: 4px 8px 8px; color: var(--muted); font-size: 12px; max-width: 280px; }
 .lw-clip-item { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.lw-font-list { max-height: 420px; }
+.lw-font-list { max-height: 460px; }
+.lw-font-search { position: sticky; top: -4px; z-index: 1; display: flex; align-items: center; gap: 6px; margin: -4px -4px 4px; padding: 6px 10px; background: var(--surface); border-bottom: 1px solid var(--line); }
+.lw-font-search input { flex: 1; border: 0; outline: none; background: none; height: 26px; min-width: 0; }
 .lw-colors { padding: 4px; }
 .lw-color-row { display: flex; gap: 4px; margin: 4px 2px; }
 .lw-swatch { width: 26px; height: 22px; border-radius: 3px; border: 1px solid rgba(0,0,0,.15); padding: 0; }
@@ -434,3 +436,8 @@ button.lw-sb-item:hover { background: var(--hover); }
   .lw-doc .lw-img-handle { display: none !important; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
+
+.lw-desktop-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; padding: 8px 14px; border-radius: 8px; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.3); color: #fff; text-decoration: none; font-weight: 600; width: fit-content; }
+.lw-desktop-link:hover { background: rgba(255,255,255,.24); }
+.lw-about .lw-desktop-link { background: var(--brand); border-color: var(--brand); }
+.lw-about .lw-desktop-link:hover { background: var(--brand-2); }

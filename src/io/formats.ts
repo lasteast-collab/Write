@@ -4,7 +4,7 @@ import { marked } from 'marked'
 import type { DocSettings, LWDocument } from '../state/types'
 import { defaultSettings, uid, pageDims } from '../state/types'
 import { docCss } from '../editor/docStyles'
-import { GOOGLE_FONTS_URL } from '../state/fonts'
+import { fontUrlsFor, fontNameFromCss } from '../state/fonts'
 import { hasRtl } from '../editor/commands'
 import { strongDir } from '../editor/extensions'
 
@@ -36,7 +36,7 @@ export function exportHtml(bodyHtml: string, s: DocSettings, title: string, lang
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="generator" content="Lasteast Write">
 <title>${esc(title)}</title>
-<link rel="stylesheet" href="${GOOGLE_FONTS_URL}">
+${fontUrlsFor([s.bodyFont, s.headingFont, ...[...bodyHtml.matchAll(/font-family:\s*([^;"]+)/g)].map((m) => fontNameFromCss(m[1].replace(/&quot;/g, "'")))]).map((u) => `<link rel="stylesheet" href="${u}">`).join('\n')}
 <style>
 body{margin:0;background:#eef1f6}
 .page{box-sizing:border-box;max-width:${wmm}mm;margin:24px auto;background:${s.pageColor};padding:${m.top}mm ${m.right}mm ${m.bottom}mm ${m.left}mm;box-shadow:0 1px 4px rgba(0,0,0,.15)}

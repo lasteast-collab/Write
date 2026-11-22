@@ -1,15 +1,18 @@
 {
   "name": "lasteast-write",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "desktop": "npm run build && electron .",
+    "dist:desktop": "npm run build && electron-builder --publish never"
   },
-  "dependencies": {
+  "dependencies": {},
+  "devDependencies": {
     "@tiptap/extension-highlight": "^3.34.0",
     "@tiptap/extension-image": "^3.34.0",
     "@tiptap/extension-subscript": "^3.34.0",
@@ -21,26 +24,126 @@
     "@tiptap/pm": "^3.34.0",
     "@tiptap/react": "^3.34.0",
     "@tiptap/starter-kit": "^3.34.0",
-    "docx": "^9.16.0",
-    "file-saver": "^2.0.5",
-    "lucide-react": "^1.77.0",
-    "mammoth": "^1.13.0",
-    "marked": "^18.2.1",
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1",
-    "turndown": "^7.2.5",
-    "zustand": "^5.1.0"
-  },
-  "devDependencies": {
     "@types/file-saver": "^2.0.7",
     "@types/node": "^24.19.2",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "@types/turndown": "^5.0.6",
     "@vitejs/plugin-react": "^6.1.2",
+    "docx": "^9.16.0",
+    "electron": "^45.4.1",
+    "electron-builder": "^26.18.0",
+    "file-saver": "^2.0.5",
+    "lucide-react": "^1.77.0",
+    "mammoth": "^1.13.0",
+    "marked": "^18.2.1",
     "oxlint": "^1.90.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "turndown": "^7.2.5",
     "typescript": "~7.0.2",
     "vite": "^8.3.6",
-    "vite-plugin-singlefile": "^2.3.4"
-  }
+    "vite-plugin-singlefile": "^2.3.4",
+    "zustand": "^5.1.0"
+  },
+  "description": "Lasteast Write \u2014 Write anything. Create everything. A word processor with English, Hebrew and Arabic support.",
+  "author": {
+    "name": "Lasteast",
+    "email": "lasteast-collab@users.noreply.github.com"
+  },
+  "homepage": "https://lasteast-write.netlify.app/",
+  "main": "electron/main.cjs",
+  "build": {
+    "appId": "com.lasteast.write",
+    "productName": "Lasteast Write",
+    "copyright": "Copyright \u00a9 2026 Lasteast",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**/*",
+      "!dist/download/**",
+      "electron/**/*",
+      "build/icon.png",
+      "package.json"
+    ],
+    "fileAssociations": [
+      {
+        "ext": "lwrite",
+        "name": "Lasteast Write Document",
+        "description": "Lasteast Write Document",
+        "role": "Editor",
+        "mimeType": "application/x-lasteast-write"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Lasteast Write",
+      "artifactName": "Lasteast-Write-Setup-x64.${ext}"
+    },
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        }
+      ],
+      "category": "public.app-category.productivity",
+      "icon": "build/icon.png",
+      "identity": "-",
+      "hardenedRuntime": false,
+      "artifactName": "Lasteast-Write-mac-${arch}.${ext}"
+    },
+    "dmg": {
+      "title": "Lasteast Write"
+    },
+    "linux": {
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "deb",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "category": "Office",
+      "icon": "build/icon.png",
+      "synopsis": "Write anything. Create everything.",
+      "maintainer": "Lasteast <lasteast-collab@users.noreply.github.com>",
+      "syncDesktopName": true
+    },
+    "appImage": {
+      "artifactName": "Lasteast-Write-linux-x64.AppImage"
+    },
+    "deb": {
+      "artifactName": "Lasteast-Write-linux-x64.deb"
+    },
+    "publish": null
+  },
+  "desktopName": "lasteast-write.desktop"
 }

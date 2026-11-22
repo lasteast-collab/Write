@@ -1,0 +1,10 @@
+# The site build only needs the web app. Electron is used by the desktop
+# release workflow, so skip downloading its ~100 MB binary on Netlify.
+[build.environment]
+  ELECTRON_SKIP_BINARY_DOWNLOAD = "1"
+
+# Short link: /download -> the download page
+[[redirects]]
+  from = "/download"
+  to = "/download/"
+  status = 301

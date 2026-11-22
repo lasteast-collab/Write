@@ -38,7 +38,7 @@ const ar: Dict = {
   'cmd.fontColor': 'لون الخط', 'cmd.changeCase': 'تغيير حالة الأحرف', 'cmd.clearFormat': 'مسح كل التنسيقات', 'cmd.noColor': 'بلا لون', 'cmd.automatic': 'تلقائي',
   'case.sentence': 'حالة الجملة.', 'case.lower': 'أحرف صغيرة', 'case.upper': 'أحرف كبيرة', 'case.title': 'كل كلمة بحرف كبير', 'case.toggle': 'تبديل الحالة',
   'font.latin': 'خطوط لاتينية', 'font.hebrew': 'خطوط عبرية', 'font.arabic': 'خطوط عربية', 'font.multi': 'خطوط عالمية', 'font.theme': 'خطوط النسق',
-  'font.body': 'النص', 'font.headings': 'العناوين',
+  'font.search': 'البحث عن خط', 'font.free': 'مجاني', 'font.body': 'النص', 'font.headings': 'العناوين',
 
   'cmd.bullets': 'تعداد نقطي', 'cmd.numbering': 'ترقيم', 'cmd.multilevel': 'قائمة متعددة المستويات: Tab للخفض و Shift+Tab للرفع',
   'cmd.alignLeft': 'محاذاة لليسار (Ctrl+L)', 'cmd.alignCenter': 'توسيط (Ctrl+E)', 'cmd.alignRight': 'محاذاة لليمين (Ctrl+R)', 'cmd.justify': 'ضبط (Ctrl+J)',
@@ -139,7 +139,7 @@ const ar: Dict = {
   'tpl.cat.all': 'الكل', 'tpl.cat.en': 'الإنجليزية', 'tpl.cat.he': 'العبرية', 'tpl.cat.ar': 'العربية',
 
   'start.greeting': 'مرحبًا بعودتك', 'start.new': 'ابدأ شيئًا جديدًا', 'start.recent': 'المستندات الأخيرة', 'start.open': 'فتح ملف',
-  'start.continue': 'متابعة آخر مستند',
+  'start.desktop': 'تنزيل تطبيق سطح المكتب (Windows و macOS و Linux)', 'start.continue': 'متابعة آخر مستند',
 
   'set.title': 'خيارات', 'set.general': 'عام', 'set.language': 'لغة الواجهة', 'set.theme': 'المظهر', 'set.light': 'فاتح', 'set.dark': 'داكن',
   'set.autosave': 'حفظ المستندات تلقائيًا في هذا المتصفح', 'set.spell': 'التدقيق الإملائي أثناء الكتابة', 'set.qat': 'شريط أدوات الوصول السريع',

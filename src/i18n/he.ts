@@ -38,7 +38,7 @@ const he: Dict = {
   'cmd.fontColor': 'צבע גופן', 'cmd.changeCase': 'שנה רישיות', 'cmd.clearFormat': 'נקה את כל העיצוב', 'cmd.noColor': 'ללא צבע', 'cmd.automatic': 'אוטומטי',
   'case.sentence': 'רישית בתחילת משפט.', 'case.lower': 'אותיות קטנות', 'case.upper': 'אותיות גדולות', 'case.title': 'רישית בכל מילה', 'case.toggle': 'הפוך רישיות',
   'font.latin': 'גופנים לטיניים', 'font.hebrew': 'גופנים עבריים', 'font.arabic': 'גופנים ערביים', 'font.multi': 'גופנים אוניברסליים', 'font.theme': 'גופני ערכת נושא',
-  'font.body': 'גוף', 'font.headings': 'כותרות',
+  'font.search': 'חיפוש גופנים', 'font.free': 'חינמי', 'font.body': 'גוף', 'font.headings': 'כותרות',
 
   'cmd.bullets': 'תבליטים', 'cmd.numbering': 'מספור', 'cmd.multilevel': 'רשימה מרובת רמות: Tab מוריד רמה, Shift+Tab מעלה רמה',
   'cmd.alignLeft': 'יישור לשמאל (Ctrl+L)', 'cmd.alignCenter': 'מרכז (Ctrl+E)', 'cmd.alignRight': 'יישור לימין (Ctrl+R)', 'cmd.justify': 'יישור לשני הצדדים (Ctrl+J)',
@@ -139,7 +139,7 @@ const he: Dict = {
   'tpl.cat.all': 'הכול', 'tpl.cat.en': 'אנגלית', 'tpl.cat.he': 'עברית', 'tpl.cat.ar': 'ערבית',
 
   'start.greeting': 'טוב לראות אתכם', 'start.new': 'התחילו משהו חדש', 'start.recent': 'מסמכים אחרונים', 'start.open': 'פתיחת קובץ',
-  'start.continue': 'המשך במסמך האחרון',
+  'start.desktop': 'הורדת האפליקציה למחשב (Windows,‏ macOS,‏ Linux)', 'start.continue': 'המשך במסמך האחרון',
 
   'set.title': 'אפשרויות', 'set.general': 'כללי', 'set.language': 'שפת הממשק', 'set.theme': 'מראה', 'set.light': 'בהיר', 'set.dark': 'כהה',
   'set.autosave': 'שמירה אוטומטית של מסמכים בדפדפן זה', 'set.spell': 'בדיקת איות בזמן ההקלדה', 'set.qat': 'סרגל כלים לגישה מהירה',

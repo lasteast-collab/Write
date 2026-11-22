@@ -41,7 +41,7 @@ const en = {
   'cmd.fontColor': 'Font color', 'cmd.changeCase': 'Change case', 'cmd.clearFormat': 'Clear all formatting', 'cmd.noColor': 'No color', 'cmd.automatic': 'Automatic',
   'case.sentence': 'Sentence case.', 'case.lower': 'lowercase', 'case.upper': 'UPPERCASE', 'case.title': 'Capitalize Each Word', 'case.toggle': 'tOGGLE cASE',
   'font.latin': 'Latin fonts', 'font.hebrew': 'Hebrew fonts', 'font.arabic': 'Arabic fonts', 'font.multi': 'Universal fonts', 'font.theme': 'Theme fonts',
-  'font.body': 'Body', 'font.headings': 'Headings',
+  'font.search': 'Search fonts', 'font.free': 'Free', 'font.body': 'Body', 'font.headings': 'Headings',
 
   // paragraph
   'cmd.bullets': 'Bullets', 'cmd.numbering': 'Numbering', 'cmd.multilevel': 'Multilevel list: Tab demotes, Shift+Tab promotes',
@@ -155,7 +155,7 @@ const en = {
 
   // start screen
   'start.greeting': 'Good to see you', 'start.new': 'Start something new', 'start.recent': 'Recent documents', 'start.open': 'Open a file',
-  'start.continue': 'Continue last document',
+  'start.desktop': 'Get the desktop app (Windows, macOS, Linux)', 'start.continue': 'Continue last document',
 
   // settings
   'set.title': 'Options', 'set.general': 'General', 'set.language': 'Interface language', 'set.theme': 'Appearance', 'set.light': 'Light', 'set.dark': 'Dark',
