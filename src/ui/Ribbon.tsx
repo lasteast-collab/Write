@@ -159,23 +159,8 @@ function HomeTab({ editor }: { editor: Editor }) {
       <Group label={t('grp.font')}>
         <Col>
           <Row>
-            <Dropdown className="lw-font-dd" label={fontName} tip={t('cmd.fontFamily')} showLabel width={260}>
-              {(close) => (
-                <div className="lw-font-list">
-                  <MenuHead>{t('font.theme')}</MenuHead>
-                  <MenuItem label={<span style={{ fontFamily: fontStack(app.settings.headingFont) }}>{app.settings.headingFont}</span>} hint={t('font.headings')} onClick={() => { editor.chain().focus().setFontFamily(fontStack(app.settings.headingFont)).run(); close() }} />
-                  <MenuItem label={<span style={{ fontFamily: fontStack(app.settings.bodyFont) }}>{app.settings.bodyFont}</span>} hint={t('font.body')} onClick={() => { editor.chain().focus().unsetFontFamily().run(); close() }} />
-                  {(['latin', 'multi', 'hebrew', 'arabic'] as const).map((s) => (
-                    <div key={s}>
-                      <MenuHead>{t('font.' + s)}</MenuHead>
-                      {byScript(s).map((f) => (
-                        <MenuItem key={f.name} active={f.name === fontName} label={<span style={{ fontFamily: f.stack }}>{f.name}{s === 'hebrew' ? ' · אבג' : s === 'arabic' ? ' · أبج' : ''}</span>}
-                          onClick={() => { editor.chain().focus().setFontFamily(f.stack).run(); close() }} />
-                      ))}
-                    </div>
-                  ))}
-                </div>
-              )}
+            <Dropdown className="lw-font-dd" label={fontName} tip={t('cmd.fontFamily')} showLabel width={280}>
+              {(close) => <FontMenu close={close} current={fontName} onPick={(stack) => { if (stack) editor.chain().focus().setFontFamily(stack).run(); else editor.chain().focus().unsetFontFamily().run(); close() }} />}
             </Dropdown>
             <input className="lw-size-input" aria-label={t('cmd.fontSize')} title={t('cmd.fontSize')} list="lw-sizes" key={curSize} defaultValue={curSize}
               onKeyDown={(e) => { if (e.key === 'Enter') { setSize(parseFloat((e.target as HTMLInputElement).value)); e.preventDefault() } }}
@@ -290,6 +275,48 @@ function HomeTab({ editor }: { editor: Editor }) {
         </Col>
       </Group>
     </>
+  )
+}
+
+function FontMenu({ current, onPick, close }: { current: string; onPick: (stack: string | null) => void; close: () => void }) {
+  const t = useT()
+  const app = useApp()
+  const [q, setQ] = useState('')
+  const ql = q.trim().toLowerCase()
+  const match = (f: { name: string }) => !ql || f.name.toLowerCase().includes(ql)
+  return (
+    <div className="lw-font-list">
+      <div className="lw-font-search">
+        <Search size={14} />
+        <input autoFocus value={q} placeholder={t('font.search')} aria-label={t('font.search')} onChange={(e) => setQ(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter') { const f = FONTS.find(match); if (f) onPick(f.stack) }
+            if (e.key === 'Escape') close()
+          }} />
+      </div>
+      {!ql && (
+        <>
+          <MenuHead>{t('font.theme')}</MenuHead>
+          <MenuItem label={<span style={{ fontFamily: fontStack(app.settings.headingFont) }}>{app.settings.headingFont}</span>} hint={t('font.headings')} onClick={() => onPick(fontStack(app.settings.headingFont))} />
+          <MenuItem label={<span style={{ fontFamily: fontStack(app.settings.bodyFont) }}>{app.settings.bodyFont}</span>} hint={t('font.body')} onClick={() => onPick(null)} />
+        </>
+      )}
+      {(['latin', 'multi', 'hebrew', 'arabic'] as const).map((sc) => {
+        const list = FONTS.filter((f) => f.script === sc && match(f))
+        if (!list.length) return null
+        return (
+          <div key={sc}>
+            <MenuHead>{t('font.' + sc)}</MenuHead>
+            {list.map((f) => (
+              <MenuItem key={f.name} active={f.name === current} hint={f.google ? t('font.free') : undefined}
+                label={<span style={{ fontFamily: f.stack }}>{f.name}{sc === 'hebrew' ? ' · אבג' : sc === 'arabic' ? ' · أبج' : ''}</span>}
+                onClick={() => onPick(f.stack)} />
+            ))}
+          </div>
+        )
+      })}
+      {ql && !FONTS.some(match) && <div className="lw-pop-note">{t('find.none')}</div>}
+    </div>
   )
 }
 

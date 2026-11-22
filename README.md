@@ -4,11 +4,24 @@
 
 A professional word processor with full English, Hebrew (עברית) and Arabic (العربية) support, built with React, TypeScript and ProseMirror (Tiptap 3).
 
+## Download
+
+**https://lasteast-write.netlify.app/download/** — Windows, macOS (Apple Silicon & Intel) and Linux (AppImage, .deb).
+
 ## Run it
 
 - **Standalone:** open `lasteast-write.html` in Chrome, Edge or Firefox. It is one self-contained file and works offline (fonts fall back to system fonts when offline).
 - **Develop:** `npm install`, then `npm run dev`
 - **Build:** `npm run build` → `dist/index.html` (single file)
+- **Desktop app (dev):** `npm run desktop` — **Desktop installers:** `npm run dist:desktop` (builds for the OS you are on, into `release/`)
+
+## Publishing a desktop release
+
+1. Bump `"version"` in `package.json` (e.g. `1.0.1`).
+2. Push a matching tag: `git tag v1.0.1 && git push origin v1.0.1` — or open **Actions → Desktop release → Run workflow**.
+3. GitHub Actions builds on Windows, macOS and Linux and publishes a GitHub Release. The download page always links to the latest release, so it updates by itself.
+
+The repository must be public for visitors to download release files. Windows and macOS builds are not code-signed yet; the download page explains the one-time first-launch step. To sign later, add the certificate secrets electron-builder expects (`CSC_LINK`, `CSC_KEY_PASSWORD`, and for macOS notarization `APPLE_ID`, `APPLE_APP_SPECIFIC_PASSWORD`, `APPLE_TEAM_ID`) and remove `CSC_IDENTITY_AUTO_DISCOVERY` / `identity: "-"`.
 
 ## What is implemented (Phase 1 + core of Phase 2/3/4)
 
@@ -35,11 +48,12 @@ A professional word processor with full English, Hebrew (עברית) and Arabic 
 | Files: local library (IndexedDB), AutoSave, version history with restore, crash recovery, recent documents, 12 templates (EN/HE/AR) | ✅ |
 | Import: .lwrite, .docx, .html, .md, .txt — Export: .lwrite, .docx (page setup, headers/footers with live page fields, bidi runs, lists, tables, images, TOC), .html, .md, .txt, PDF via Print | ✅ |
 | AI assistant panel: 14 actions + custom prompt, selection or whole document, streaming preview, apply only on approval; modular provider (`src/ai/provider.ts`) | ✅ (provider: Claude when run inside Claude) |
+| Desktop apps for Windows, macOS and Linux (Electron) with .lwrite file association, built by GitHub Actions; download page in EN/HE/AR | ✅ |
 | Context menu, keyboard shortcuts (F1 for the list), toasts, accessibility roles/labels, reduced-motion support | ✅ |
 
 ## Not yet implemented (later phases)
 
-Footnotes/endnotes, citations & bibliography, captions, index; mail merge; comments and Track Changes, compare/combine, protection & password; section breaks, columns, line numbering, hyphenation; shapes, charts, SmartArt, equation editor, text boxes, drop cap; tables splitting across pages with repeated header rows; ODT/RTF/DOC; desktop installer (Electron/Tauri) and file associations; custom keyboard shortcut editor.
+Footnotes/endnotes, citations & bibliography, captions, index; mail merge; comments and Track Changes, compare/combine, protection & password; section breaks, columns, line numbering, hyphenation; shapes, charts, SmartArt, equation editor, text boxes, drop cap; tables splitting across pages with repeated header rows; ODT/RTF/DOC; custom keyboard shortcut editor.
 
 Known limits: a single table or image taller than one page is not split across pages; DOCX import keeps content and structure but not page setup or paragraph direction (direction is re-detected automatically).
 

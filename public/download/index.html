@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Download Lasteast Write — Windows, macOS, Linux</title>
+<meta name="description" content="Download Lasteast Write for Windows, macOS and Linux. Write anything. Create everything.">
+<meta name="theme-color" content="#1d4fa3">
+<meta property="og:title" content="Download Lasteast Write">
+<meta property="og:description" content="A professional word processor with English, Hebrew and Arabic support. Free for Windows, macOS and Linux.">
+<meta property="og:image" content="https://lasteast-write.netlify.app/download/emblem.png">
+<link rel="icon" type="image/png" href="emblem.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Heebo:wght@400;500;700;800&family=Cairo:wght@400;600;700;800&display=swap">
+<style>
+:root{--brand:#1d4fa3;--brand2:#2563eb;--sky:#22b8f0;--ink:#0f172a;--ink2:#475569;--muted:#64748b;--line:#e2e8f0;--bg:#f6f8fc;--card:#fff;--ok:#16a34a;--warn:#b45309;
+  --font:Inter,'Segoe UI',system-ui,-apple-system,sans-serif}
+html[lang=he]{--font:Heebo,'Segoe UI',Arial,sans-serif} html[lang=ar]{--font:Cairo,'Segoe UI',Tahoma,sans-serif}
+@media (prefers-color-scheme:dark){:root{--ink:#e5e7eb;--ink2:#cbd5e1;--muted:#94a3b8;--line:#263044;--bg:#0d1220;--card:#141b2d}}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--font);color:var(--ink);background:var(--bg);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+nav{position:sticky;top:0;z-index:10;backdrop-filter:saturate(1.6) blur(10px);background:color-mix(in srgb,var(--bg) 82%,transparent);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:14px;height:62px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;letter-spacing:-.01em;font-size:18px}
+.brand img{width:34px;height:34px}
+.brand b{color:var(--brand2)}
+.spacer{flex:1}
+.langs{display:flex;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px}
+.langs button{border:0;background:none;font:inherit;font-size:13px;padding:4px 11px;border-radius:999px;cursor:pointer;color:var(--ink2)}
+.langs button.on{background:var(--brand);color:#fff;font-weight:600}
+.navlink{font-size:14px;font-weight:600;text-decoration:none;color:var(--brand2);white-space:nowrap}
+header.hero{position:relative;overflow:hidden;color:#fff;background:radial-gradient(110% 90% at 15% 0%,#2f74e6 0%,#1d4fa3 42%,#0b2a5b 100%)}
+header.hero::after{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cpath d='M48 0H0v48' fill='none' stroke='%23ffffff' stroke-opacity='.06'/%3E%3C/svg%3E");pointer-events:none}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;padding-top:64px;padding-bottom:72px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:5px 12px;border-radius:999px}
+.eyebrow i{width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 3px rgba(74,222,128,.25)}
+h1{font-size:clamp(34px,5vw,56px);line-height:1.05;letter-spacing:-.025em;margin:18px 0 14px;font-weight:800}
+h1 em{font-style:normal;background:linear-gradient(90deg,#7dd3fc,#ffffff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:18px;color:#dbe6ff;max-width:560px;margin:0 0 28px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:12px;text-decoration:none;border-radius:12px;font-weight:700;transition:transform .15s,box-shadow .15s,background .15s;cursor:pointer;border:0;font-family:inherit}
+.btn.primary{background:#fff;color:#0b2a5b;padding:14px 22px;font-size:17px;box-shadow:0 10px 30px rgba(3,20,60,.35)}
+.btn.primary:hover{transform:translateY(-2px);box-shadow:0 14px 36px rgba(3,20,60,.45)}
+.btn.primary small{display:block;font-size:12px;font-weight:500;color:#475569}
+.btn.ghost{color:#fff;padding:13px 18px;border:1px solid rgba(255,255,255,.45);font-size:15px}
+.btn.ghost:hover{background:rgba(255,255,255,.12)}
+.btn svg{flex-shrink:0}
+.meta{margin-top:16px;font-size:13px;color:#bcd0f5;display:flex;gap:14px;flex-wrap:wrap}
+.hero-art{display:grid;place-items:center}
+.hero-art img{width:min(340px,80%);filter:drop-shadow(0 24px 40px rgba(0,0,0,.45));animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px) rotate(-1deg)}}
+section{padding:64px 0}
+h2{font-size:clamp(26px,3vw,34px);letter-spacing:-.02em;margin:0 0 8px}
+.sub{color:var(--ink2);margin:0 0 28px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:12px;position:relative;transition:border-color .15s,box-shadow .15s}
+.card:hover{border-color:color-mix(in srgb,var(--brand2) 45%,var(--line));box-shadow:0 10px 30px rgba(15,23,42,.08)}
+.card.mine{border-color:var(--brand2);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand2) 18%,transparent)}
+.badge{position:absolute;top:16px;inset-inline-end:16px;font-size:11px;font-weight:700;background:var(--brand2);color:#fff;padding:3px 9px;border-radius:999px;display:none}
+.card.mine .badge{display:inline-block}
+.os{display:flex;align-items:center;gap:12px}
+.os .ico{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--brand2) 12%,transparent);color:var(--brand2)}
+.os h3{margin:0;font-size:19px}
+.os p{margin:0;font-size:13px;color:var(--muted)}
+.dl{display:flex;align-items:center;justify-content:space-between;gap:10px;text-decoration:none;border:1px solid var(--line);border-radius:10px;padding:11px 14px;font-weight:600;font-size:14px;color:var(--ink);background:color-mix(in srgb,var(--bg) 60%,var(--card))}
+.dl:hover{border-color:var(--brand2);color:var(--brand2)}
+.dl span{display:flex;flex-direction:column}
+.dl small{font-weight:500;color:var(--muted);font-size:12px}
+.dl.main{background:var(--brand);color:#fff;border-color:var(--brand)}
+.dl.main small{color:#cfe0ff}
+.dl.main:hover{background:var(--brand2);color:#fff}
+.req{font-size:12.5px;color:var(--muted);margin:0}
+.web{margin-top:18px;display:flex;align-items:center;gap:16px;background:var(--card);border:1px dashed color-mix(in srgb,var(--brand2) 50%,var(--line));border-radius:16px;padding:18px 22px}
+.web p{margin:0;color:var(--ink2);flex:1}
+.web .btn{background:var(--brand);color:#fff;padding:10px 16px;font-size:14px}
+.features{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.feat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.feat b{display:block;margin:8px 0 4px}
+.feat span{font-size:13.5px;color:var(--ink2)}
+.feat .dot{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,#22b8f0,#1d4fa3);color:#fff;font-weight:800}
+.help{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+details[open]{border-color:color-mix(in srgb,var(--brand2) 40%,var(--line))}
+summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:10px}
+summary::after{content:"+";color:var(--brand2);font-size:20px;line-height:1}
+details[open] summary::after{content:"–"}
+details ol{padding-inline-start:20px;margin:12px 0 0;color:var(--ink2);font-size:14px}
+details li{margin:6px 0}
+code{font-family:ui-monospace,Consolas,monospace;font-size:12.5px;background:color-mix(in srgb,var(--brand2) 10%,transparent);padding:2px 6px;border-radius:5px;direction:ltr;unicode-bidi:isolate;word-break:break-all}
+.note{margin-top:18px;font-size:13px;color:var(--ink2);background:color-mix(in srgb,#f59e0b 10%,var(--card));border:1px solid color-mix(in srgb,#f59e0b 35%,var(--line));border-radius:12px;padding:12px 14px}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:13px}
+footer .wrap{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+footer a{color:var(--brand2);text-decoration:none}
+.status{display:none;margin-top:18px;font-size:13.5px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);border-radius:10px;padding:10px 14px;max-width:560px}
+.status.show{display:block}
+@media (max-width:900px){.hero .wrap{grid-template-columns:1fr;padding-top:40px}.hero-art{display:none}.grid,.help{grid-template-columns:1fr}.features{grid-template-columns:1fr 1fr}.web{flex-direction:column;align-items:flex-start}.navlink{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav>
+  <div class="wrap">
+    <a class="brand" href="/"><img src="emblem.png" alt="" width="34" height="34"><span>Lasteast <b>Write</b></span></a>
+    <div class="spacer"></div>
+    <a class="navlink" href="/" data-t="openWeb">Open in browser</a>
+    <div class="langs" role="group" aria-label="Language">
+      <button data-lang="en">English</button><button data-lang="he">עברית</button><button data-lang="ar">العربية</button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow"><i></i><span data-t="eyebrow">Free download · Windows · macOS · Linux</span></span>
+      <h1 data-t-html="title">Write anything.<br><em>Create everything.</em></h1>
+      <p class="lead" data-t="lead">Lasteast Write is a professional word processor with real pages, Word-compatible files and full English, Hebrew and Arabic support. Install it on your computer and work offline.</p>
+      <div class="cta">
+        <a class="btn primary" id="primary" href="#downloads">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>
+          <span><span id="primaryLabel" data-t="downloadFor">Download</span><small id="primarySub"></small></span>
+        </a>
+        <a class="btn ghost" href="#downloads" data-t="otherPlatforms">Other platforms</a>
+      </div>
+      <div class="meta"><span id="version"></span><span data-t="freeLine">Free · No account needed · Works offline</span></div>
+      <div class="status" id="status"></div>
+    </div>
+    <div class="hero-art"><img src="emblem.png" alt="Lasteast Write logo" width="340" height="340"></div>
+  </div>
+</header>
+
+<section id="downloads">
+  <div class="wrap">
+    <h2 data-t="chooseTitle">Choose your platform</h2>
+    <p class="sub" data-t="chooseSub">Every version is the same app with the same features. Your documents open on any of them.</p>
+    <div class="grid">
+      <article class="card" data-os="windows">
+        <span class="badge" data-t="yourSystem">Your system</span>
+        <div class="os"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5 10.5 4.4v7.1H3zM11.5 4.3 21 3v8.5h-9.5zM3 12.5h7.5v7.1L3 18.5zM11.5 12.5H21V21l-9.5-1.3z"/></svg></div>
+          <div><h3>Windows</h3><p data-t="winReq">Windows 10 and 11, 64-bit</p></div></div>
+        <a class="dl main" data-file="Lasteast-Write-Setup-x64.exe"><span><span data-t="installer">Installer</span><small>.exe · x64</small></span><em class="size"></em></a>
+        <p class="req" data-t="winNote">Adds a Start-menu and desktop shortcut, and opens .lwrite files.</p>
+      </article>
+      <article class="card" data-os="mac">
+        <span class="badge" data-t="yourSystem">Your system</span>
+        <div class="os"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2.4 2-3.5 2.1-3.6-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.3 1.2 9.7.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.1-1.2 2.9-2.4.9-1.3 1.3-2.6 1.3-2.7-.1 0-2.5-1-2.5-4zM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg></div>
+          <div><h3>macOS</h3><p data-t="macReq">macOS 12 Monterey or newer</p></div></div>
+        <a class="dl main" data-file="Lasteast-Write-mac-arm64.dmg"><span><span data-t="appleSilicon">Apple Silicon (M1–M4)</span><small>.dmg · arm64</small></span><em class="size"></em></a>
+        <a class="dl" data-file="Lasteast-Write-mac-x64.dmg"><span><span data-t="intelMac">Intel Mac</span><small>.dmg · x64</small></span><em class="size"></em></a>
+        <p class="req" data-t="macNote">Not sure which Mac you have? Apple menu → About This Mac → Chip.</p>
+      </article>
+      <article class="card" data-os="linux">
+        <span class="badge" data-t="yourSystem">Your system</span>
+        <div class="os"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c-2.2 0-3.6 1.8-3.6 4.5 0 1.6.4 2.6-.6 4.2-1.2 1.9-3 4.2-3 6.6 0 1 .4 1.6 1.1 2-.4.6-.2 1.6.8 1.9 1.1.4 2.6 1 3.6.6.5-.2.9-.6 1.7-.6s1.2.4 1.8.6c1 .4 2.5-.2 3.6-.6 1-.3 1.2-1.3.8-1.9.7-.4 1.1-1 1.1-2 0-2.4-1.8-4.7-3-6.6-1-1.6-.6-2.6-.6-4.2C15.7 3.8 14.2 2 12 2zm-1.5 4.2c.5 0 .8.5.8 1.1s-.3 1.1-.8 1.1-.8-.5-.8-1.1.3-1.1.8-1.1zm3 0c.5 0 .8.5.8 1.1s-.3 1.1-.8 1.1-.8-.5-.8-1.1.3-1.1.8-1.1zM12 9.2c.9 0 2 .6 2 1s-1.1 1.2-2 1.2-2-.8-2-1.2.9-1 2-1z"/></svg></div>
+          <div><h3>Linux</h3><p data-t="linuxReq">64-bit · Ubuntu, Debian, Fedora, Mint…</p></div></div>
+        <a class="dl main" data-file="Lasteast-Write-linux-x64.AppImage"><span><span>AppImage</span><small data-t="anyDistro">Any distribution</small></span><em class="size"></em></a>
+        <a class="dl" data-file="Lasteast-Write-linux-x64.deb"><span><span data-t="debPkg">Debian / Ubuntu package</span><small>.deb · amd64</small></span><em class="size"></em></a>
+        <p class="req"><a data-file="SHA256SUMS.txt" data-t="checksums">SHA-256 checksums</a></p>
+      </article>
+    </div>
+    <div class="web">
+      <p data-t="webText">Prefer not to install anything? The same app runs in any modern browser, including Chromebooks and tablets.</p>
+      <a class="btn" href="/" data-t="openWebBtn">Open Lasteast Write online</a>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <h2 data-t="whyTitle">What you get</h2>
+    <p class="sub" data-t="whySub">The full editor, on your own computer.</p>
+    <div class="features">
+      <div class="feat"><div class="dot">א</div><b data-t="f1">English, Hebrew & Arabic</b><span data-t="f1d">Full right-to-left interface and mixed-language paragraphs.</span></div>
+      <div class="feat"><div class="dot">W</div><b data-t="f2">Word compatible</b><span data-t="f2d">Open and save .docx, plus PDF, HTML, Markdown and text.</span></div>
+      <div class="feat"><div class="dot">¶</div><b data-t="f3">Real pages</b><span data-t="f3d">Paper sizes, margins, headers, footers and page numbers.</span></div>
+      <div class="feat"><div class="dot">Aa</div><b data-t="f4">80 free fonts</b><span data-t="f4d">Latin, Hebrew and Arabic fonts, free to use and share.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="help" style="padding-top:0">
+  <div class="wrap">
+    <h2 data-t="helpTitle">Installing</h2>
+    <p class="sub" data-t="helpSub">A one-time step on first launch, because the app is not yet signed with a paid certificate.</p>
+    <div class="help">
+      <details data-os="windows"><summary>Windows</summary><ol>
+        <li data-t="w1">Open <b>Lasteast-Write-Setup-x64.exe</b>.</li>
+        <li data-t-html="w2">If “Windows protected your PC” appears, click <b>More info</b> → <b>Run anyway</b>.</li>
+        <li data-t="w3">Follow the installer. Lasteast Write appears in the Start menu.</li>
+      </ol></details>
+      <details data-os="mac"><summary>macOS</summary><ol>
+        <li data-t="m1">Open the .dmg and drag Lasteast Write into Applications.</li>
+        <li data-t-html="m2">The first time, <b>right-click</b> the app → <b>Open</b> → <b>Open</b>. Or go to System Settings → Privacy &amp; Security → <b>Open Anyway</b>.</li>
+        <li data-t-html="m3">If macOS says the app is “damaged”, run this once in Terminal: <code>xattr -cr "/Applications/Lasteast Write.app"</code></li>
+      </ol></details>
+      <details data-os="linux"><summary>Linux</summary><ol>
+        <li data-t-html="l1"><b>AppImage:</b> make it executable, then double-click it: <code>chmod +x Lasteast-Write-linux-x64.AppImage</code></li>
+        <li data-t-html="l2"><b>.deb:</b> <code>sudo apt install ./Lasteast-Write-linux-x64.deb</code></li>
+        <li data-t="l3">Some distributions need the libfuse2 package for AppImages.</li>
+      </ol></details>
+    </div>
+    <p class="note" data-t="privacy">Your documents stay on your computer. Lasteast Write does not upload them anywhere.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Lasteast Write</span>
+    <a href="/" data-t="openWeb">Open in browser</a>
+    <a href="https://github.com/lasteast-collab/Write/releases" data-t="allReleases">All releases</a>
+    <span class="spacer"></span>
+    <span data-t="tagline">Write anything. Create everything.</span>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const REPO = 'lasteast-collab/Write'
+  const BASE = `https://github.com/${REPO}/releases/latest/download/`
+  const T = {
+    en: {},
+    he: {
+      openWeb: 'פתיחה בדפדפן', eyebrow: 'הורדה חינמית · Windows · macOS · Linux', title: 'כתבו הכול.<br><em>צרו הכול.</em>',
+      lead: 'Lasteast Write הוא מעבד תמלילים מקצועי עם עמודים אמיתיים, קבצים תואמי Word ותמיכה מלאה באנגלית, בעברית ובערבית. התקינו אותו במחשב ועבדו גם בלי אינטרנט.',
+      downloadFor: 'הורדה ל-{os}', download: 'הורדה', otherPlatforms: 'פלטפורמות אחרות', freeLine: 'חינם · ללא הרשמה · עובד בלי אינטרנט',
+      chooseTitle: 'בחרו את המערכת שלכם', chooseSub: 'כל הגרסאות הן אותה אפליקציה עם אותן יכולות. המסמכים שלכם נפתחים בכל אחת מהן.',
+      yourSystem: 'המערכת שלכם', winReq: 'Windows 10 ו-11, ‏64 סיביות', installer: 'קובץ התקנה', winNote: 'מוסיף קיצור דרך לתפריט התחל ולשולחן העבודה, ופותח קובצי ‎.lwrite.',
+      macReq: 'macOS 12 Monterey ומעלה', appleSilicon: 'Apple Silicon ‏(M1–M4)', intelMac: 'Mac עם מעבד Intel', macNote: 'לא בטוחים איזה Mac יש לכם? תפריט Apple ← אודות Mac זה ← שבב.',
+      linuxReq: '64 סיביות · Ubuntu,‏ Debian,‏ Fedora,‏ Mint…', anyDistro: 'כל הפצה', debPkg: 'חבילת Debian / Ubuntu', checksums: 'סכומי ביקורת SHA-256',
+      webText: 'לא רוצים להתקין? אותה אפליקציה פועלת בכל דפדפן מודרני, כולל Chromebook וטאבלטים.', openWebBtn: 'פתיחת Lasteast Write באינטרנט',
+      whyTitle: 'מה מקבלים', whySub: 'העורך המלא, במחשב שלכם.', f1: 'אנגלית, עברית וערבית', f1d: 'ממשק מלא מימין לשמאל ופסקאות בשפות מעורבות.',
+      f2: 'תואם Word', f2d: 'פתיחה ושמירה של ‎.docx, וגם PDF,‏ HTML,‏ Markdown וטקסט.', f3: 'עמודים אמיתיים', f3d: 'גדלי נייר, שוליים, כותרות עליונות ותחתונות ומספרי עמודים.',
+      f4: '80 גופנים חינמיים', f4d: 'גופנים לטיניים, עבריים וערביים, חופשיים לשימוש ולשיתוף.',
+      helpTitle: 'התקנה', helpSub: 'צעד חד-פעמי בהפעלה הראשונה, כי האפליקציה עדיין לא חתומה בתעודה בתשלום.',
+      w1: 'פתחו את Lasteast-Write-Setup-x64.exe.', w2: 'אם מופיע "Windows הגן על המחשב שלך", לחצו <b>מידע נוסף</b> ← <b>הפעל בכל זאת</b>.', w3: 'עקבו אחר שלבי ההתקנה. Lasteast Write יופיע בתפריט התחל.',
+      m1: 'פתחו את קובץ ה-dmg וגררו את Lasteast Write לתיקיית היישומים.', m2: 'בפעם הראשונה, <b>לחיצה ימנית</b> על האפליקציה ← <b>פתח</b> ← <b>פתח</b>. או: הגדרות המערכת ← פרטיות ואבטחה ← <b>פתח בכל זאת</b>.',
+      m3: 'אם macOS מודיע שהאפליקציה "פגומה", הריצו פעם אחת במסוף: <code>xattr -cr "/Applications/Lasteast Write.app"</code>',
+      l1: '<b>AppImage:</b> הפכו את הקובץ להרצה ולחצו עליו פעמיים: <code>chmod +x Lasteast-Write-linux-x64.AppImage</code>', l2: '<b>‎.deb:</b> <code>sudo apt install ./Lasteast-Write-linux-x64.deb</code>',
+      l3: 'בחלק מההפצות נדרשת החבילה libfuse2 כדי להריץ AppImage.', privacy: 'המסמכים שלכם נשארים במחשב שלכם. Lasteast Write לא מעלה אותם לשום מקום.',
+      allReleases: 'כל הגרסאות', tagline: 'כתבו הכול. צרו הכול.', version: 'גרסה {v}', released: 'פורסמה {d}', size: '{n} MB',
+      pending: 'קובצי ההתקנה למחשב נבנים כעת ויופיעו כאן בקרוב. בינתיים אפשר להשתמש ב-Lasteast Write בדפדפן.',
+      mobile: 'האפליקציה למחשב מיועדת ל-Windows,‏ macOS ו-Linux. בטלפון או בטאבלט, פתחו את Lasteast Write בדפדפן.',
+      osWindows: 'Windows', osMac: 'macOS', osLinux: 'Linux', subWin: 'Windows 10 / 11 · x64', subMacArm: 'Apple Silicon', subMacIntel: 'Intel', subLinux: 'AppImage · x64',
+    },
+    ar: {
+      openWeb: 'الفتح في المتصفح', eyebrow: 'تنزيل مجاني · Windows · macOS · Linux', title: 'اكتب أي شيء.<br><em>أبدع كل شيء.</em>',
+      lead: 'Lasteast Write معالج نصوص احترافي بصفحات حقيقية وملفات متوافقة مع Word ودعم كامل للإنجليزية والعبرية والعربية. ثبّته على حاسوبك واعمل دون اتصال بالإنترنت.',
+      downloadFor: 'تنزيل لنظام {os}', download: 'تنزيل', otherPlatforms: 'أنظمة أخرى', freeLine: 'مجاني · بلا حساب · يعمل دون إنترنت',
+      chooseTitle: 'اختر نظامك', chooseSub: 'كل الإصدارات هي التطبيق نفسه بالميزات نفسها. تُفتح مستنداتك على أي منها.',
+      yourSystem: 'نظامك', winReq: 'Windows 10 و 11، 64 بت', installer: 'برنامج التثبيت', winNote: 'يضيف اختصارًا إلى قائمة ابدأ وسطح المكتب، ويفتح ملفات ‎.lwrite.',
+      macReq: 'macOS 12 Monterey أو أحدث', appleSilicon: 'Apple Silicon ‏(M1–M4)', intelMac: 'Mac بمعالج Intel', macNote: 'لست متأكدًا من نوع جهازك؟ قائمة Apple ← حول هذا الـ Mac ← الشريحة.',
+      linuxReq: '64 بت · Ubuntu و Debian و Fedora و Mint…', anyDistro: 'أي توزيعة', debPkg: 'حزمة Debian / Ubuntu', checksums: 'مجاميع التحقق SHA-256',
+      webText: 'لا تريد تثبيت شيء؟ التطبيق نفسه يعمل في أي متصفح حديث، بما في ذلك Chromebook والأجهزة اللوحية.', openWebBtn: 'افتح Lasteast Write عبر الإنترنت',
+      whyTitle: 'ما الذي تحصل عليه', whySub: 'المحرر الكامل على حاسوبك.', f1: 'الإنجليزية والعبرية والعربية', f1d: 'واجهة كاملة من اليمين لليسار وفقرات متعددة اللغات.',
+      f2: 'متوافق مع Word', f2d: 'افتح ملفات ‎.docx واحفظها، إضافة إلى PDF و HTML و Markdown والنص.', f3: 'صفحات حقيقية', f3d: 'أحجام الورق والهوامش والرأس والتذييل وأرقام الصفحات.',
+      f4: '80 خطًا مجانيًا', f4d: 'خطوط لاتينية وعبرية وعربية، حرة الاستخدام والمشاركة.',
+      helpTitle: 'التثبيت', helpSub: 'خطوة لمرة واحدة عند التشغيل الأول، لأن التطبيق غير موقّع بعد بشهادة مدفوعة.',
+      w1: 'افتح Lasteast-Write-Setup-x64.exe.', w2: 'إذا ظهرت رسالة "قام Windows بحماية جهاز الكمبيوتر"، انقر <b>مزيد من المعلومات</b> ← <b>تشغيل على أي حال</b>.', w3: 'اتبع خطوات التثبيت. سيظهر Lasteast Write في قائمة ابدأ.',
+      m1: 'افتح ملف ‎.dmg واسحب Lasteast Write إلى مجلد التطبيقات.', m2: 'في المرة الأولى، <b>انقر بزر الماوس الأيمن</b> على التطبيق ← <b>فتح</b> ← <b>فتح</b>. أو: إعدادات النظام ← الخصوصية والأمن ← <b>الفتح على أي حال</b>.',
+      m3: 'إذا ذكر macOS أن التطبيق "تالف"، نفّذ هذا الأمر مرة واحدة في الطرفية: <code>xattr -cr "/Applications/Lasteast Write.app"</code>',
+      l1: '<b>AppImage:</b> اجعل الملف قابلًا للتنفيذ ثم انقر عليه نقرًا مزدوجًا: <code>chmod +x Lasteast-Write-linux-x64.AppImage</code>', l2: '<b>‎.deb:</b> <code>sudo apt install ./Lasteast-Write-linux-x64.deb</code>',
+      l3: 'تحتاج بعض التوزيعات إلى الحزمة libfuse2 لتشغيل ملفات AppImage.', privacy: 'تبقى مستنداتك على حاسوبك. لا يرفعها Lasteast Write إلى أي مكان.',
+      allReleases: 'كل الإصدارات', tagline: 'اكتب أي شيء. أبدع كل شيء.', version: 'الإصدار {v}', released: 'نُشر في {d}', size: '{n} ميغابايت',
+      pending: 'يجري الآن إنشاء برامج التثبيت لسطح المكتب وستظهر هنا قريبًا. يمكنك في الأثناء استخدام Lasteast Write في المتصفح.',
+      mobile: 'تطبيق سطح المكتب مخصص لـ Windows و macOS و Linux. على الهاتف أو الجهاز اللوحي، افتح Lasteast Write في المتصفح.',
+      osWindows: 'Windows', osMac: 'macOS', osLinux: 'Linux', subWin: 'Windows 10 / 11 · x64', subMacArm: 'Apple Silicon', subMacIntel: 'Intel', subLinux: 'AppImage · x64',
+    },
+  }
+  const EN = {
+    downloadFor: 'Download for {os}', download: 'Download', version: 'Version {v}', released: 'released {d}', size: '{n} MB',
+    pending: 'The desktop installers are being built and will appear here shortly. Meanwhile, you can use Lasteast Write in your browser.',
+    mobile: 'The desktop app is for Windows, macOS and Linux. On a phone or tablet, open Lasteast Write in your browser.',
+    osWindows: 'Windows', osMac: 'macOS', osLinux: 'Linux', subWin: 'Windows 10 / 11 · x64', subMacArm: 'Apple Silicon', subMacIntel: 'Intel', subLinux: 'AppImage · x64',
+  }
+  // Remember the English text from the page so switching back restores it.
+  document.querySelectorAll('[data-t]').forEach((el) => { T.en[el.dataset.t] = el.textContent })
+  document.querySelectorAll('[data-t-html]').forEach((el) => { T.en[el.dataset.tHtml] = el.innerHTML })
+  Object.assign(T.en, EN)
+
+  let lang = (() => { try { return localStorage.getItem('lw.dl.lang') } catch { return null } })()
+    || (new URLSearchParams(location.search).get('lang')) || ((navigator.language || 'en').slice(0, 2))
+  if (!T[lang]) lang = 'en'
+  let os = 'unknown', arch = 'arm64', release = null
+  const tr = (k, v = {}) => { let s = (T[lang][k] ?? T.en[k] ?? k); for (const [a, b] of Object.entries(v)) s = s.replace('{' + a + '}', b); return s }
+
+  function detect() {
+    const ua = navigator.userAgent, p = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || ''
+    if (/android|iphone|ipad|ipod/i.test(ua) || (/Mac/.test(p) && navigator.maxTouchPoints > 1)) os = 'mobile'
+    else if (/win/i.test(p) || /windows/i.test(ua)) os = 'windows'
+    else if (/mac/i.test(p) || /mac os/i.test(ua)) os = 'mac'
+    else if (/linux|x11|cros/i.test(p + ua)) os = /cros/i.test(ua) ? 'mobile' : 'linux'
+    // Chromium can tell Apple Silicon from Intel; Safari cannot, so Apple Silicon (most Macs sold since 2020) is the default.
+    if (os === 'mac' && navigator.userAgentData && navigator.userAgentData.getHighEntropyValues) {
+      navigator.userAgentData.getHighEntropyValues(['architecture']).then((v) => { if (v.architecture === 'x86') { arch = 'x64'; render() } }).catch(() => {})
+    }
+  }
+
+  function primaryFile() {
+    if (os === 'windows') return { file: 'Lasteast-Write-Setup-x64.exe', name: tr('osWindows'), sub: tr('subWin') }
+    if (os === 'mac') return arch === 'x64' ? { file: 'Lasteast-Write-mac-x64.dmg', name: tr('osMac'), sub: tr('subMacIntel') } : { file: 'Lasteast-Write-mac-arm64.dmg', name: tr('osMac'), sub: tr('subMacArm') }
+    if (os === 'linux') return { file: 'Lasteast-Write-linux-x64.AppImage', name: tr('osLinux'), sub: tr('subLinux') }
+    return null
+  }
+
+  function render() {
+    document.documentElement.lang = lang
+    document.documentElement.dir = lang === 'en' ? 'ltr' : 'rtl'
+    document.querySelectorAll('[data-t]').forEach((el) => { el.textContent = tr(el.dataset.t) })
+    document.querySelectorAll('[data-t-html]').forEach((el) => { el.innerHTML = tr(el.dataset.tHtml) })
+    document.querySelectorAll('.langs button').forEach((b) => b.classList.toggle('on', b.dataset.lang === lang))
+    document.querySelectorAll('[data-file]').forEach((a) => { a.href = BASE + a.dataset.file })
+    document.querySelectorAll('.card[data-os]').forEach((c) => c.classList.toggle('mine', c.dataset.os === os))
+    document.querySelectorAll('details[data-os]').forEach((d) => { d.open = d.dataset.os === os })
+    const pf = primaryFile(), pa = document.getElementById('primary')
+    if (pf) { pa.href = BASE + pf.file; document.getElementById('primaryLabel').textContent = tr('downloadFor', { os: pf.name }); document.getElementById('primarySub').textContent = pf.sub }
+    else { pa.href = '#downloads'; document.getElementById('primaryLabel').textContent = tr('download'); document.getElementById('primarySub').textContent = '' }
+    const st = document.getElementById('status')
+    if (os === 'mobile') { st.textContent = tr('mobile'); st.classList.add('show') }
+    else if (release === false) { st.textContent = tr('pending'); st.classList.add('show') }
+    else st.classList.remove('show')
+    if (release) {
+      const d = new Date(release.published_at).toLocaleDateString(lang === 'ar' ? 'ar-u-nu-latn' : lang, { year: 'numeric', month: 'long', day: 'numeric' })
+      document.getElementById('version').textContent = tr('version', { v: release.tag_name.replace(/^v/, '') }) + ' · ' + tr('released', { d })
+      const sizes = Object.fromEntries((release.assets || []).map((a) => [a.name, a.size]))
+      document.querySelectorAll('.dl[data-file]').forEach((a) => {
+        const s = sizes[a.dataset.file]; const em = a.querySelector('.size')
+        if (em) em.textContent = s ? tr('size', { n: Math.round(s / 1048576) }) : ''
+      })
+    }
+  }
+
+  document.querySelectorAll('.langs button').forEach((b) => b.addEventListener('click', () => {
+    lang = b.dataset.lang; try { localStorage.setItem('lw.dl.lang', lang) } catch {}
+    render()
+  }))
+
+  detect(); render()
+  // Version, date and file sizes from the latest GitHub release (the download links work without this).
+  fetch(`https://api.github.com/repos/${REPO}/releases/latest`, { headers: { Accept: 'application/vnd.github+json' } })
+    .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+    .then((j) => { release = j; render() })
+    .catch((code) => { if (code === 404) { release = false; render() } })
+})()
+</script>
+</body>
+</html>
