@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import { EditorContent } from '@tiptap/react'
 import type { Editor } from '@tiptap/react'
 import { useApp } from '../state/store'
+import { fitZoom } from '../actions'
 import { mmToPx, pageDims, pxToMm } from '../state/types'
 import type { Align, DocSettings } from '../state/types'
 import { paginationConfig, repaginate } from '../editor/pagination'
@@ -54,6 +55,12 @@ export function Workspace({ editor }: { editor: Editor }) {
   }, [paged, h, mt, mb, S, editor])
 
   useEffect(() => { editor.setEditable(app.view !== 'read') }, [app.view, editor])
+
+  // Keep "Page Width" / "One Page" zoom fitted when the view, paper or orientation changes.
+  useEffect(() => {
+    const m = useApp.getState().zoomMode
+    if (paged && m !== 'custom') requestAnimationFrame(() => fitZoom(m))
+  }, [paged, w, h, app.showNav, app.showAI])
 
   // Track which page is in view for the status bar.
   useEffect(() => {
