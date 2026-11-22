@@ -12,6 +12,9 @@ export interface ClipItem { id: string; text: string; html: string }
 export const QAT_ALL = ['save', 'undo', 'redo', 'print', 'new', 'open', 'find', 'exportDocx'] as const
 export type QatItem = typeof QAT_ALL[number]
 
+/** Phone-sized screen: documents open in a reflowing view and pages fit the screen width. */
+export const isPhone = () => { try { return window.matchMedia('(max-width: 700px)').matches } catch { return false } }
+
 const prefs = (() => {
   try { return JSON.parse(localStorage.getItem('lw.prefs') || '{}') } catch { return {} }
 })()
@@ -61,10 +64,10 @@ export const useApp = create<AppState>((set, get) => ({
   lang: prefs.lang || 'en',
   theme: prefs.theme || 'light',
   screen: 'splash',
-  view: 'print',
+  view: isPhone() ? 'web' : 'print',
   zoom: 1,
-  zoomMode: 'custom',
-  showRuler: prefs.showRuler ?? true,
+  zoomMode: isPhone() ? 'pageWidth' : 'custom',
+  showRuler: prefs.showRuler ?? !isPhone(),
   showNav: prefs.showNav ?? false,
   showMarks: false,
   showAI: false,

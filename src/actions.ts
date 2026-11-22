@@ -163,7 +163,8 @@ export function fitZoom(mode: 'pageWidth' | 'onePage') {
   const canvas = document.querySelector('.lw-canvas') as HTMLElement | null
   if (!canvas) return
   const { w, h } = pageDims(S().settings)
-  const cw = canvas.clientWidth - 48, ch = canvas.clientHeight - 48
+  const pad = canvas.clientWidth < 700 ? 16 : 48
+  const cw = canvas.clientWidth - pad, ch = canvas.clientHeight - pad
   const z = mode === 'pageWidth' ? cw / w : Math.min(cw / w, ch / h)
   S().set({ zoom: Math.max(0.25, Math.min(4, Math.floor(z * 100) / 100)), zoomMode: mode })
 }
